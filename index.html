@@ -1,166 +1,58 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Shopping AI Assistant</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Inter', sans-serif;
-    }
-
-    body {
-      background: linear-gradient(135deg, #0f172a, #1e293b);
-      height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-    }
-
-    .chat-container {
-      width: 400px;
-      height: 650px;
-      background: #111827;
-      border-radius: 20px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      position: relative;
-    }
-
-    .chat-header {
-      padding: 16px;
-      background: linear-gradient(135deg, #6366f1, #8b5cf6);
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .chat-header img {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-    }
-
-    .chat-header .info {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .chat-header .info h3 {
-      font-size: 16px;
-      font-weight: 600;
-    }
-
-    .chat-header .info span {
-      font-size: 12px;
-      opacity: 0.8;
-    }
-
-    .chat-body {
-      flex: 1;
-      padding: 16px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .message {
-      padding: 10px 14px;
-      border-radius: 14px;
-      max-width: 75%;
-      font-size: 14px;
-      line-height: 1.4;
-    }
-
-    .bot {
-      background: #1f2937;
-      align-self: flex-start;
-    }
-
-    .user {
-      background: #6366f1;
-      align-self: flex-end;
-    }
-
-    .chat-footer {
-      padding: 12px;
-      border-top: 1px solid rgba(255,255,255,0.05);
-      display: flex;
-      gap: 10px;
-    }
-
-    .chat-footer input {
-      flex: 1;
-      padding: 10px;
-      border-radius: 12px;
-      border: none;
-      outline: none;
-      background: #1f2937;
-      color: #fff;
-    }
-
-    .chat-footer button {
-      padding: 10px 16px;
-      border-radius: 12px;
-      border: none;
-      background: #6366f1;
-      color: #fff;
-      cursor: pointer;
-      transition: 0.3s;
-    }
-
-    .chat-footer button:hover {
-      background: #4f46e5;
-    }
-
-    .flowise-widget {
-      position: absolute;
-      bottom: 0;
-      right: 0;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Shopping Assistant</title>
+    <style>
+        /* Removes default browser margins so the UI fills the entire screen */
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            width: 100vw;
+            background-color: #343541; /* ChatGPT dark mode background */
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+    </style>
 </head>
 <body>
+    <flowise-fullchatbot></flowise-fullchatbot>
 
-<div class="chat-container">
-
-  <div class="chat-header">
-    <img src="https://cdn-icons-png.flaticon.com/512/4712/4712027.png" alt="bot">
-    <div class="info">
-      <h3>Shopping Assistant</h3>
-      <span>Online • Ready to help</span>
-    </div>
-  </div>
-
-  <div class="chat-body">
-    <div class="message bot">Hi! 👋 I can help you find the best products, deals, and recommendations. What are you looking for today?</div>
-    <div class="message user">Show me best budget smartphones</div>
-    <div class="message bot">Sure! I can suggest top-rated budget smartphones under your price range.</div>
-  </div>
-
-  <div class="chat-footer">
-    <input type="text" placeholder="Type your message...">
-    <button>Send</button>
-  </div>
-
-</div>
-
-<!-- Flowise Chatbot Embed -->
-<script type="module">
-    import Chatbot from "https://cdn.jsdelivr.net/npm/flowise-embed/dist/web.js"
-    Chatbot.init({
-        chatflowid: "94d6fbe9-50c5-433a-bf51-1cc857d02019",
-        apiHost: "https://cloud.flowiseai.com",
-    })
-</script>
-
+    <script type="module">
+        import Chatbot from "https://cdn.jsdelivr.net/npm/flowise-embed/dist/web.js"
+        
+        // We use initFull() instead of init() to prevent the bottom-right widget
+        Chatbot.initFull({
+            chatflowid: "94d6fbe9-50c5-433a-bf51-1cc857d02019",
+            apiHost: "https://cloud.flowiseai.com",
+            theme: {
+                chatWindow: {
+                    showTitle: false, // Hides the typical chat widget header 
+                    welcomeMessage: "Hello! I am your AI Shopping Assistant. What are you looking to buy today?",
+                    backgroundColor: "#343541",
+                    height: "100vh",
+                    width: "100%",
+                    fontSize: 16,
+                    botMessage: {
+                        backgroundColor: "#444654", // Slightly lighter gray to distinguish bot messages
+                        textColor: "#ececf1",
+                        showAvatar: true,
+                    },
+                    userMessage: {
+                        backgroundColor: "#343541", // Matches the main background
+                        textColor: "#ececf1",
+                        showAvatar: true,
+                    },
+                    textInput: {
+                        placeholder: "Message your Shopping Assistant...",
+                        backgroundColor: "#40414f",
+                        textColor: "#ececf1",
+                        sendButtonColor: "#10a37f", // ChatGPT signature green button
+                    }
+                }
+            }
+        })
+    </script>
 </body>
 </html>
